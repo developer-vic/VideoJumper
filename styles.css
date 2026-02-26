@@ -1,0 +1,172 @@
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100vh;
+  max-height: 100vh;
+  overflow: hidden;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #1a1a1e;
+  color: #e4e4e7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.container {
+  width: 100%;
+  max-width: 900px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.drop-zone {
+  border: 2px dashed #3f3f46;
+  border-radius: 12px;
+  padding: 3rem 2rem;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  background: #27272a;
+}
+
+.drop-zone:hover, .drop-zone.dragover {
+  border-color: #71717a;
+  background: #3f3f46;
+}
+
+.drop-zone input[type="file"] {
+  display: none;
+}
+
+.drop-zone p {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.1rem;
+}
+
+.drop-zone .hint {
+  color: #71717a;
+  font-size: 0.9rem;
+}
+
+.player-section {
+  display: none;
+  width: 100%;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.player-section.visible {
+  display: flex;
+}
+
+.video-wrap {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  background: #000;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.video-wrap video {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  display: block;
+  outline: none;
+  object-fit: contain;
+}
+
+.slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.slot {
+  min-width: 4rem;
+  padding: 0.35rem 0.6rem;
+  background: #27272a;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: #a1a1aa;
+}
+
+.slot.has-time {
+  background: #3b82f6;
+  color: #fff;
+}
+
+.slot kbd {
+  font-family: inherit;
+  margin-right: 0.25rem;
+}
+
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.6rem 1.2rem;
+  background: #18181b;
+  border: 1px solid #3f3f46;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  z-index: 100;
+}
+
+.toast.show {
+  opacity: 1;
+}
+
+.help {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: #71717a;
+}
+
+.help kbd {
+  background: #27272a;
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+}
+
+.help .link {
+  color: #3b82f6;
+  text-decoration: none;
+}
+
+.help .link:hover {
+  text-decoration: underline;
+}
+
+.help .clear-marks-btn {
+  margin-left: 0.5rem;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.8rem;
+  border: none;
+  border-radius: 4px;
+  background: #dc2626;
+  color: #fff;
+  cursor: pointer;
+}
+
+.help .clear-marks-btn:hover {
+  background: #b91c1c;
+}

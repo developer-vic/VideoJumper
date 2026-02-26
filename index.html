@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Jumper</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="drop-zone" id="dropZone">
+      <input type="file" id="fileInput" accept="video/mp4,video/webm,video/ogg,video/*">
+      <p>Drop a video here or click to open</p>
+      <p class="hint">MP4 and other common formats supported</p>
+    </div>
+
+    <div class="player-section" id="playerSection">
+      <div class="video-wrap">
+        <video id="video" controls tabindex="0"></video>
+      </div>
+      <div class="slots" id="slots"></div>
+      <p class="help">
+        <kbd>P</kbd> then <kbd>1</kbd>–<kbd>9</kbd> = save &nbsp;|&nbsp;
+        <kbd>1</kbd>–<kbd>9</kbd> = jump &nbsp;|&nbsp;
+        <a href="#" id="openAnother" class="link">Open another video</a>
+        <button type="button" class="clear-marks-btn" id="clearMarksBtn">Clear saved timestamps</button>
+      </p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
